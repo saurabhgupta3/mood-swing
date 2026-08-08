@@ -1,0 +1,35 @@
+<h1>Suvichar</h1>
+
+<h2>Add Suvichar</h2>
+
+<div>
+  <label>Suvichar:</label>
+  <input type="text" [(ngModel)]="newSuvichar.text" />
+</div>
+
+<div>
+  <label>Author:</label>
+  <input type="text" [(ngModel)]="newSuvichar.author" />
+</div>
+
+@if (editingId === null) {
+  <button (click)="addSuvichar()">Add Suvichar</button>
+} @else {
+  <button (click)="updateSuvichar()">Update Suvichar</button>
+}
+
+<hr />
+
+<h2>All Suvichars</h2>
+
+@for (suvichar of suvichars(); track suvichar.id) {
+  <div>
+    <h3>{{ suvichar.text }}</h3>
+    <p>- {{ suvichar.author }}</p>
+
+    <p>ID: {{ suvichar.id }}</p>
+    <button (click)="editSuvichar(suvichar)">Edit</button>
+
+    <button (click)="deleteSuvichar(suvichar.id!)">Delete</button>
+  </div>
+}
