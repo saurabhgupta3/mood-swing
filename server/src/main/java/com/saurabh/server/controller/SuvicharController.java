@@ -17,7 +17,8 @@ import com.saurabh.server.service.SuvicharService;
 
 @RestController
 @RequestMapping("/api/suvichars")
-@CrossOrigin(origins = "http://localhost:4200")
+//@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "https://mood-swing-inky.vercel.app")
 public class SuvicharController {
 	private final SuvicharService suvicharService;
 	public SuvicharController(SuvicharService suvicharService) {
