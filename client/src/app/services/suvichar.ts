@@ -7,7 +7,8 @@ import { Suvichar } from '../models/suvichar';
   providedIn: 'root',
 })
 export class SuvicharService {
-  private apiUrl = "http://localhost:8081/api/suvichars";
+  // private apiUrl = "http://localhost:8081/api/suvichars";
+  private apiUrl = "https://mood-swing-q2vt.onrender.com/api/suvichars";
   constructor(private http: HttpClient) {}
   getAllSuvichars() : Observable<Suvichar[]> {
     return this.http.get<Suvichar[]>(this.apiUrl);
